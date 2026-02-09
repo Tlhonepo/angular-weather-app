@@ -1,11 +1,24 @@
-import { Component, signal } from '@angular/core';
+import {Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Weather } from './weather';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('angular-weather-app');
+export class AppComponent {
+ city = '';
+  weather: any;
+
+  constructor(private weatherService: Weather) {}
+
+  getWeather() {
+    this.weatherService.getWeather(this.city).subscribe((data) => {
+      this.weather = data;
+    });
+  }
 }
